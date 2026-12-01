@@ -75,9 +75,43 @@ PROFILES: dict[str, ClientProfile] = {
         ),
         notes="host-scoped; covers the chat clients and the open platform",
     ),
+    "chatgpt": ClientProfile(
+        key="chatgpt",
+        name="ChatGPT (OpenAI)",
+        redirects=(
+            "https://chatgpt.com/connector_platform_oauth_redirect",
+            "https://platform.openai.com/apps-manage/oauth",
+        ),
+        notes="ChatGPT connectors and the OpenAI apps platform",
+    ),
+    "google": ClientProfile(
+        key="google",
+        name="Google (Gemini, Workspace)",
+        redirects=(
+            "https://oauth-redirect.googleusercontent.com/",
+            "https://oauth-redirect-test.googleusercontent.com/",
+            "https://oauth-redirect-sandbox.googleusercontent.com/",
+        ),
+        notes="host-scoped; production, test and sandbox redirect hosts",
+    ),
+    "grok": ClientProfile(
+        key="grok",
+        name="Grok (xAI)",
+        redirects=("https://grok.com/connectors-oauth-exchange-code/",),
+        notes="Grok connectors",
+    ),
+    "cursor": ClientProfile(
+        key="cursor",
+        name="Cursor",
+        redirects=(
+            "https://www.cursor.com/agents/mcp/oauth/callback",
+            "https://www.cursor.com/bot/mcp/oauth/callback",
+        ),
+        notes="Cursor's background agents and bot; the editor itself uses the loopback callback",
+    ),
 }
 
-DEFAULT_CLIENTS = ("claude", "local", "kimi", "glm")
+DEFAULT_CLIENTS = ("claude", "local", "kimi", "glm", "chatgpt", "google", "grok", "cursor")
 
 
 def enabled_profiles(keys: tuple[str, ...]) -> list[ClientProfile]:

@@ -134,9 +134,13 @@ callbacks:
 | `local` | Claude Code, MCP Inspector | `http://localhost/callback`, `http://127.0.0.1/callback`, any port (RFC 8252 §7.3) |
 | `kimi` | Kimi (Moonshot AI) | `kimi.com`, `www.kimi.com`, `kimi.moonshot.cn`, `www.kimi.moonshot.cn`, `platform.moonshot.cn`, `platform.moonshot.ai` |
 | `glm` | GLM (Zhipu AI / Z.ai) | `chat.z.ai`, `z.ai`, `chatglm.cn`, `www.chatglm.cn`, `open.bigmodel.cn`, `bigmodel.cn` |
+| `chatgpt` | ChatGPT (OpenAI) | `https://chatgpt.com/connector_platform_oauth_redirect`, `https://platform.openai.com/apps-manage/oauth` |
+| `google` | Google (Gemini, Workspace) | `oauth-redirect.googleusercontent.com`, `oauth-redirect-test.googleusercontent.com`, `oauth-redirect-sandbox.googleusercontent.com` |
+| `grok` | Grok (xAI) | `https://grok.com/connectors-oauth-exchange-code/` |
+| `cursor` | Cursor | `https://www.cursor.com/agents/mcp/oauth/callback`, `https://www.cursor.com/bot/mcp/oauth/callback` |
 
-Claude publishes a fixed callback path, so its entries are exact. The Kimi and GLM
-entries are host-scoped (`https://<host>/` matches any path on that host) because
+Claude, ChatGPT, Grok and Cursor use fixed callback paths, so their entries are exact. The Kimi, GLM and
+Google entries are host-scoped (`https://<host>/` matches any path on that host) because
 those vendors do not document theirs and may change it. A host-scoped entry means
 trusting that host not to run an open redirect; the consent page therefore names
 the callback host and the client it belongs to before you approve.
@@ -200,7 +204,7 @@ password hash contains `$`.
 | `VPSMCP_ACCESS_TTL` / `_REFRESH_TTL` | `900` / `2592000` | seconds |
 | `VPSMCP_CODE_TTL` | `120` | authorization code lifetime, seconds |
 | `VPSMCP_LOGIN_SESSION_TTL` | `3600` | consent page session, seconds |
-| `VPSMCP_CLIENTS` | `claude,local,kimi,glm` | client profiles whose callbacks are allowed; `vpsmcp clients` lists them |
+| `VPSMCP_CLIENTS` | `claude,local,kimi,glm,chatgpt,google,grok,cursor` | client profiles whose callbacks are allowed; `vpsmcp clients` lists them |
 | `VPSMCP_ALLOWED_REDIRECTS` | empty | extra redirect_uri prefixes, added to the profiles |
 | `VPSMCP_REQUIRE_PKCE` | `1` | `0` also accepts `plain` and no challenge at all - for a client that does not implement PKCE; weakens the flow, keep it on |
 | `VPSMCP_LENIENT_TOKEN_BODY` | `0` | `1` also accepts a JSON body on `/token`, for a client that posts JSON instead of form-urlencoded |

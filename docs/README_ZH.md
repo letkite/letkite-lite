@@ -54,8 +54,8 @@ sudo vpsmcp clients      # 当前放行哪些客户端，各自的回调地址
 sudo vpsmcp redirects    # 被拒的回调，以及放行它的命令
 ```
 
-能不能接上，只取决于客户端的 OAuth 回调地址在不在白名单里。Claude、Kimi、GLM
-内置（`VPSMCP_CLIENTS=claude,local,kimi,glm`）。别的客户端，或者厂商换了回调地址，
+能不能接上，只取决于客户端的 OAuth 回调地址在不在白名单里。Claude、ChatGPT、Kimi、GLM、
+Google、Grok、Cursor 内置（`VPSMCP_CLIENTS=claude,local,kimi,glm,chatgpt,google,grok,cursor`）。别的客户端，或者厂商换了回调地址，
 一条命令：
 
 ```bash

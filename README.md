@@ -60,8 +60,9 @@ sudo vpsmcp clients      # which clients are accepted, and where each calls back
 sudo vpsmcp redirects    # callbacks that were turned away, and how to allow one
 ```
 
-A client is accepted when its OAuth callback is in the allowlist. Claude, Kimi and
-GLM are built in (`VPSMCP_CLIENTS=claude,local,kimi,glm`). Any other client - or a
+A client is accepted when its OAuth callback is in the allowlist. Claude, ChatGPT, Kimi,
+GLM, Google, Grok and Cursor are built in
+(`VPSMCP_CLIENTS=claude,local,kimi,glm,chatgpt,google,grok,cursor`). Any other client - or a
 vendor that moves its callback - is one command away:
 
 ```bash
